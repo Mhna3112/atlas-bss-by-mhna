@@ -15,6 +15,20 @@ if type(getthreadidentity) ~= "function" or getthreadidentity() < 8 then
     return
 end
 
+local repoRaw = "https://raw.githubusercontent.com/Mhna3112/atlas-bss-by-mhna/main/"
+
+if type(isfile) == "function" and type(writefile) == "function" then
+    local okPhoto, hasPhoto = pcall(isfile, "AtlasPhoto.jpg")
+    if not okPhoto or not hasPhoto then
+        local okDl, photoData = pcall(function()
+            return game:HttpGet(repoRaw .. "AtlasPhoto.jpg")
+        end)
+        if okDl and type(photoData) == "string" and #photoData > 0 then
+            pcall(writefile, "AtlasPhoto.jpg", photoData)
+        end
+    end
+end
+
 local localPaths = {
     "01_AtlasBSS_Main.lua",
     "final Atlas bss/01_AtlasBSS_Main.lua",
@@ -36,7 +50,7 @@ end
 
 if not source then
     local ok, remote = pcall(function()
-        return game:HttpGet("https://github.com/chris12089/atlasbss/releases/latest/download/script.lua")
+        return game:HttpGet(repoRaw .. "01_AtlasBSS_Main.lua")
     end)
     if not ok or type(remote) ~= "string" or #remote == 0 then
         _G.loading = false
