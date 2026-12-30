@@ -76497,7 +76497,21 @@ AtlasBSS_Main = function(...)
         _C[267][1] = _R[6]
         _R[206] = {}
         _C[268][1] = bit32.bxor(_R[5], 1166382374)
-        _R[269] = fn_2244
+        _R[269] = function(fieldOrName)
+            local zone = nil
+            if typeof(fieldOrName) == "Instance" and fieldOrName:IsA("BasePart") then
+                zone = fieldOrName
+            elseif type(fieldOrName) == "string" and fieldOrName ~= "" and fieldOrName ~= "None" then
+                local fz = workspace:FindFirstChild("FlowerZones")
+                zone = fz and fz:FindFirstChild(fieldOrName)
+            end
+            if zone and zone:IsA("BasePart") then
+                _C[264][1] = zone
+                _C[265][1] = zone.Position
+                _C[266][1] = zone.Name
+                _C[267][1] = zone.Size
+            end
+        end
         _R[270] = Helper_FlowerZones_7119
         _R[271] = Helper_vector_9062({ { _R[224] }, { _R[225] } })
         _R[272] = fn_5819({ _C[267], _C[265], { _R[271] } })
