@@ -72767,7 +72767,7 @@ Helper_arg2_9780 = function(__up)
             elseif _pc == 10900057 then
                 r5 = __up[11][1].Heartbeat:Wait()
                 r10 = r10 + r5
-                if 0.1 < r10 then
+                if 1.5 < r10 then
                     r5 = stopMovement
                     r5()
                     return
