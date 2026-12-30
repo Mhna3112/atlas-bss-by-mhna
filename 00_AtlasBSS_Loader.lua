@@ -1,4 +1,4 @@
-if _G.loading then
+if _G.loading and _G.atlas and _G.atlas.Parent then
     return
 end
 _G.loading = true
